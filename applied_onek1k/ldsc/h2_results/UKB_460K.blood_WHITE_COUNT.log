@@ -1,0 +1,32 @@
+*********************************************************************
+* LD Score Regression (LDSC)
+* Version 3.0.1
+* (C) 2014-2019 Brendan Bulik-Sullivan and Hilary Finucane
+* Broad Institute of MIT and Harvard / MIT Department of Mathematics
+* GNU General Public License v3
+*********************************************************************
+Call: 
+./ldsc.py \
+--out h2_results\UKB_460K.blood_WHITE_COUNT \
+--h2 ..\sumstats\UKB_460K.blood_WHITE_COUNT.sumstats.gz \
+--ref-ld-chr eur_w_ld_chr/ \
+--w-ld-chr eur_w_ld_chr/ 
+
+Beginning analysis at Mon Dec 28 15:14:34 2026
+Reading summary statistics from ..\sumstats\UKB_460K.blood_WHITE_COUNT.sumstats.gz ...
+Read summary statistics for 1187056 SNPs.
+Reading reference panel LD Score from eur_w_ld_chr/[1-22] ... (ldscore_fromlist)
+Read reference panel LD Scores for 1290028 SNPs.
+Removing partitioned LD Scores with zero variance.
+Reading regression weight LD Score from eur_w_ld_chr/[1-22] ... (ldscore_fromlist)
+Read regression weight LD Scores for 1290028 SNPs.
+After merging with reference panel LD, 1171359 SNPs remain.
+After merging with regression SNP LD, 1171359 SNPs remain.
+Using two-step estimator with cutoff at 30.
+Total Observed scale h2: 0.1873 (0.0105)
+Lambda GC: 1.9234
+Mean Chi^2: 2.9975
+Intercept: 1.2728 (0.0256)
+Ratio: 0.1366 (0.0128)
+Analysis finished at Mon Dec 28 15:14:43 2026
+Total time elapsed: 9.24s

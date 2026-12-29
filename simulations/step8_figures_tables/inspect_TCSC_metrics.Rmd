@@ -1,0 +1,790 @@
+---
+title: "TCSC Metrics"
+output: html_document
+date: "2026-12-09"
+---
+
+```{r setup, include=FALSE}
+# all paths are relative to simulations/
+if (basename(getwd()) == 'step8_figures_tables') knitr::opts_knit$set(root.dir = dirname(getwd()))
+```
+
+## Functions
+
+```{r}
+library(tidyverse)
+library(stringr)
+library(data.table)
+library(latex2exp)
+
+
+num_tissues <- 10
+fdr_adjust <- FALSE
+hjust_specific <- 0.5
+
+get_p_vals_per_yyidx <- function(yy_idx, causalVE_idx, causalseVE_idx, noncausalVE_idx, noncausalseVE_idx, fdr_adjust = F, clean_h2 = F) {
+  causal_ve <- as.numeric(y[yy_idx, causalVE_idx])
+  causal_ve_jk <- as.numeric(y[yy_idx, causalseVE_idx])
+  non_causal_ve <- as.numeric(y[yy_idx, noncausalVE_idx])
+  non_causal_ve_jk <- as.numeric(y[yy_idx, noncausalseVE_idx])
+  if (clean_h2) {
+    if (causal_ve < 0) { causal_ve <- 0; causal_ve_jk <- 0 }
+    if (causal_ve > 1) { causal_ve <- 1; causal_ve_jk <- 0 }
+    non_causal_lower <- which(non_causal_ve < 0)
+    non_causal_higher <- which(non_causal_ve > 1)
+    non_causal_ve[non_causal_lower] <- 0
+    non_causal_ve[non_causal_higher] <- 1
+    non_causal_ve_jk[non_causal_lower] <- 0
+    non_causal_ve_jk[non_causal_higher] <- 0
+  }
+  causal_p <- pnorm(0, mean = causal_ve, causal_ve_jk)
+  noncausal_p <- pnorm(0, mean = non_causal_ve, non_causal_ve_jk)
+  ps <- c(causal_p, noncausal_p)
+  if (fdr_adjust) { ps <- p.adjust(ps, "fdr") }
+  ve_vals <- list(causal_ve = causal_ve, causal_ve_jk = causal_ve_jk, non_causal_ve = non_causal_ve, non_causal_ve_jk = non_causal_ve_jk)
+  return(list(p_causal = ps[1], p_noncausal = ps[2:(n_non_causal_tissues + 1)], ve_vals = ve_vals))
+}
+
+compute_performance_df <- function(yy, causalVE_idx, causalseVE_idx, noncausalVE_idx, noncausalseVE_idx, mode, fdr_adjust = F, clean_h2 = F,report_median_bias = T) {
+  mode <- tolower(mode)
+  p_causals <- list(); p_non_causals <- list()
+  ve_causals <- list(); ve_causals_se <- list()
+  ve_noncausals <- list(); ve_noncausals_se <- list()
+  counter <- 0
+  for (yy_idx in yy) {
+    counter <- counter + 1
+    res <- get_p_vals_per_yyidx(yy_idx, causalVE, causalseVE, noncausalVE, noncausalseVE, fdr_adjust = fdr_adjust, clean_h2 = clean_h2)
+    p_causals[[counter]] <- res$p_causal
+    p_non_causals[[counter]] <- res$p_noncausal
+    ve_causals[[counter]] <- res$ve_vals$causal_ve
+    ve_causals_se[[counter]] <- res$ve_vals$ve_causals_se
+    ve_noncausals[[counter]] <- res$ve_vals$non_causal_ve
+    ve_noncausals_se[[counter]] <- res$ve_vals$non_causal_ve_jk
+  }
+  p_causals <- unlist(p_causals); p_non_causals <- unlist(p_non_causals)
+  ve_causals <- unlist(ve_causals); ve_causals_se <- unlist(ve_causals_se)
+  ve_noncausals <- unlist(ve_noncausals); ve_noncausals_se <- unlist(ve_noncausals_se)
+
+  if (mode == "t1e") {
+    p_thresh <- if (fdr_adjust) 0.1 else 0.05
+    metric <- length(which(p_non_causals < p_thresh)) / length(p_non_causals) * 100
+    metric_sd <- 100 * sqrt((metric / 100) * (1 - (metric / 100)) / length(p_non_causals))
+    upper <- metric + 1.96 * metric_sd; lower <- metric - 1.96 * metric_sd
+  } else if (mode == "power") {
+    p_thresh <- if (fdr_adjust) 0.1 else 0.05
+    metric <- length(which(p_causals < p_thresh)) / length(p_causals) * 100
+    metric_sd <- 100 * sqrt((metric / 100) * (1 - (metric / 100)) / length(p_causals))
+    upper <- metric + 1.96 * metric_sd; lower <- metric - 1.96 * metric_sd
+  } else if (mode == "causal_bias") { # reported as ve_causals - 0.1 because 0.1 is the true h2
+    if(report_median_bias){
+      metric <- median(ve_causals - 0.1); metric_IQR <- IQR(ve_causals - 0.1)
+      quartile1 <- quantile(ve_causals - 0.1, 0.25, na.rm = TRUE)
+      quartile3 <- quantile(ve_causals - 0.1, 0.75, na.rm = TRUE)
+      upper <- quartile3 + 1.5 * metric_IQR
+      lower <- quartile1 - 1.5 * metric_IQR
+      metric_sd = metric_IQR
+    } else {
+      metric <- mean(ve_causals); metric_sd <- sd(ve_causals)
+      upper <- metric + 1.96 * metric_sd / sqrt(length(ve_causals))
+      lower <- metric - 1.96 * metric_sd / sqrt(length(ve_causals))
+    }
+  } else if (mode == "noncausal_bias") {
+    if (report_median_bias){ # reported as ve_noncausals
+      quartile1 <- quantile(ve_noncausals, 0.25, na.rm = TRUE)
+      quartile3 <- quantile(ve_noncausals, 0.75, na.rm = TRUE)
+      metric <- median(ve_noncausals); metric_IQR <- IQR(ve_noncausals)
+      upper <- quartile3 + 1.5 * metric_IQR
+      lower <- quartile1 - 1.5 * metric_IQR
+      metric_sd = metric_IQR
+    } else {
+      metric <- mean(ve_noncausals); metric_sd <- sd(ve_noncausals)
+      upper <- metric + 1.96 * metric_sd / sqrt(length(ve_noncausals))
+      lower <- metric - 1.96 * metric_sd / sqrt(length(ve_noncausals))
+    }
+  } else {
+    stop("need valid mode")
+  }
+  return(list(metric = metric, metric_sd = metric_sd, lower = lower, upper = upper))
+}
+
+format_df <- function(df, ncta_nctb_pair, ncta, nctb) {
+  df$nqtl <- factor(df$nqtl, levels = unique(as.character(df$nqtl)))
+  df$ncta_nctb <- ncta_nctb_pair
+  df$ncta <- ncta
+  df$nctb <- nctb
+  return(df)
+}
+
+prep_labels <- function(plottit, y, x, samplesizes, nct_fixed) {
+  y <- tolower(y); x <- tolower(x)
+  if (y == "t1e") {
+    ylab_obj <- ylab("Type 1 Error (%)")
+  } else if (y == "power") {
+    ylab_obj <- ylab("Power (%)")
+  } else if (y == "bias") {
+    ylab_obj <- ylab(TeX("Estimate of $h^{2}_{ge} (ct')$"))
+  } else {
+    stop("invalid y")
+  }
+  if (x == "noncausal") {
+    xlab_obj <- xlab("non-causal cells/individual")
+    title_txt <- paste0(plottit, " \n non causal ct sample size = ", samplesizes[2], " \n causal ct sample size = ", samplesizes[1], "\n causal cell/individual = ", paste0(nct_fixed))
+  } else if (x == "causal") {
+    xlab_obj <- xlab("causal cells/individual")
+    title_txt <- paste0(plottit, " \n non causal ct sample size = ", samplesizes[2], " \n causal ct sample size = ", samplesizes[1], "\n noncausal cell/individual = ", paste0(nct_fixed))
+  } else {
+    stop("invalid x")
+  }
+  title_obj <- ggtitle(title_txt)
+  return(list(ylab = ylab_obj, xlab = xlab_obj, title = title_obj))
+}
+
+
+build_result_dfs <- function(ncta_nctb_pairs,mode = 'noncausal_varying') {
+  t1e_dfs <- list(); correct_rejection_dfs <- list()
+  causal_bias_dfs <- list(); noncausal_bias_dfs <- list()
+  i_num <- 0
+
+  for (ncta_nctb_pair in ncta_nctb_pairs) {
+    i_num <- i_num + 1
+    ncta_nctb <- str_split(ncta_nctb_pair, pattern = "_")[[1]]
+    ncta <- ncta_nctb[1]
+    nctb <- ncta_nctb[2]
+    sims <- c(1:100)
+    sim_res_h2_bias <- NULL
+
+    for (sim in sims) {
+      tryCatch({
+        sim_res_h2_bias <- rbind(sim_res_h2_bias, as.matrix(fread(paste0(
+          "TCSC_varying/", n_causal_n_non_causal_pair, "/",mode,"/", ncta_nctb_pair,
+          "/Group1res_Dec_jumble_T", num_tissues, "_noadj/TCSC_JumblenQTL", tiss_comb,
+          "_variance_T", num_tissues, "_sim", sim, "_vgene0.1_10000.txt"
+        ), header = F)))
+      }, error = function(cond) { message(paste("RerunJob: h2 ", ncta_nctb_pair, sim)) })
+    }
+    message(paste0(ncta_nctb_pair, ": ", sum(sim_res_h2_bias[, 1] == "Trait1"), " sims loaded"))
+
+    y <<- sim_res_h2_bias
+    yy <- which(y[, 1] == "Trait1")
+
+    df_null_calib_jumbled <- data.frame()
+    df_correct_rejections <- data.frame()
+    df_causal_bias <- data.frame()
+    df_noncausal_bias <- data.frame()
+
+    for (j in 1:length(unique(samplesizes))) {
+      t1e_res <- compute_performance_df(yy, causalVE, causalseVE, noncausalVE, noncausalseVE, "t1e", fdr_adjust = F)
+      df_null_calib_jumbled <- rbind(df_null_calib_jumbled, c(unique(samplesizes)[j], t1e_res$metric, t1e_res$metric_sd, t1e_res$upper, t1e_res$lower, F))
+
+      power_res <- compute_performance_df(yy, causalVE, causalseVE, noncausalVE, noncausalseVE, "power", fdr_adjust = F)
+      df_correct_rejections <- rbind(df_correct_rejections, c(unique(samplesizes)[j], power_res$metric, power_res$metric_sd, power_res$upper, power_res$lower, F))
+
+      t1e_res <- compute_performance_df(yy, causalVE, causalseVE, noncausalVE, noncausalseVE, "t1e", fdr_adjust = T)
+      df_null_calib_jumbled <- rbind(df_null_calib_jumbled, c(unique(samplesizes)[j], t1e_res$metric, t1e_res$metric_sd, t1e_res$upper, t1e_res$lower, T))
+
+      power_res <- compute_performance_df(yy, causalVE, causalseVE, noncausalVE, noncausalseVE, "power", fdr_adjust = T)
+      df_correct_rejections <- rbind(df_correct_rejections, c(unique(samplesizes)[j], power_res$metric, power_res$metric_sd, power_res$upper, power_res$lower, T))
+
+      causal_res <- compute_performance_df(yy, causalVE, causalseVE, noncausalVE, noncausalseVE, "causal_bias", fdr_adjust = fdr_adjust)
+      df_causal_bias <- rbind(df_causal_bias, c(unique(samplesizes)[j], causal_res$metric, causal_res$metric_sd, causal_res$upper, causal_res$lower))
+
+      noncausal_res <- compute_performance_df(yy, causalVE, causalseVE, noncausalVE, noncausalseVE, "noncausal_bias", fdr_adjust = fdr_adjust)
+      df_noncausal_bias <- rbind(df_noncausal_bias, c(unique(samplesizes)[j], noncausal_res$metric, noncausal_res$metric_sd, noncausal_res$upper, noncausal_res$lower))
+    }
+
+    colnames(df_null_calib_jumbled) <- c("nqtl", "Power", "Power_sd", "Power_hi", "Power_lo", "fdr_corrected")
+    colnames(df_correct_rejections) <- c("nqtl", "Power", "Power_sd", "Power_hi", "Power_lo", "fdr_corrected")
+    colnames(df_causal_bias) <- c("nqtl", "Power", "Power_sd", "Power_hi", "Power_lo")
+    colnames(df_noncausal_bias) <- c("nqtl", "Power", "Power_sd", "Power_hi", "Power_lo")
+
+    t1e_dfs[[i_num]] <- format_df(df_null_calib_jumbled, ncta_nctb_pair, ncta, nctb)
+    correct_rejection_dfs[[i_num]] <- format_df(df_correct_rejections, ncta_nctb_pair, ncta, nctb)
+    causal_bias_dfs[[i_num]] <- format_df(df_causal_bias, ncta_nctb_pair, ncta, nctb)
+    noncausal_bias_dfs[[i_num]] <- format_df(df_noncausal_bias, ncta_nctb_pair, ncta, nctb)
+  }
+
+  t1e_dfs <- do.call("rbind", t1e_dfs) %>% rename(T1E = Power, T1E_sd = Power_sd, T1E_hi = Power_hi, T1E_lo = Power_lo)
+  correct_rejection_dfs <- do.call("rbind", correct_rejection_dfs)
+  causal_bias_dfs <- do.call("rbind", causal_bias_dfs) %>% rename(Bias = Power, IQR = Power_sd, IQR_hi = Power_hi, IQR_lo = Power_lo)
+  noncausal_bias_dfs <- do.call("rbind", noncausal_bias_dfs) %>% rename(Bias = Power, IQR = Power_sd, IQR_hi = Power_hi, IQR_lo = Power_lo)
+
+  causal_bias_dfs$type <- "Causal"
+  noncausal_bias_dfs$type <- "Noncausal"
+  bias_dfs <- rbind(causal_bias_dfs, noncausal_bias_dfs)
+  bias_dfs$type <- as.factor(bias_dfs$type)
+
+  list(t1e_dfs = t1e_dfs, correct_rejection_dfs = correct_rejection_dfs, bias_dfs = bias_dfs)
+}
+
+
+build_sim_dfs <- function(ncta_nctb_pairs,mode = "noncausal_varying") {
+  t1e_dfs <- list(); correct_rejection_dfs <- list()
+  causal_bias_dfs <- list(); noncausal_bias_dfs <- list()
+  i_num <- 0
+  sim_dfs = list()
+  for (ncta_nctb_pair in ncta_nctb_pairs) {
+    i_num <- i_num + 1
+    ncta_nctb <- str_split(ncta_nctb_pair, pattern = "_")[[1]]
+    ncta <- ncta_nctb[1]
+    nctb <- ncta_nctb[2]
+    sims <- c(1:100)
+    sim_res_h2_bias <- NULL
+
+    for (sim in sims) {
+      tryCatch({
+        sim_res_h2_bias <- rbind(sim_res_h2_bias, as.matrix(fread(paste0(
+          "TCSC_varying/", n_causal_n_non_causal_pair, "/",mode,"/", ncta_nctb_pair,
+          "/Group1res_Dec_jumble_T", num_tissues, "_noadj/TCSC_JumblenQTL", tiss_comb,
+          "_variance_T", num_tissues, "_sim", sim, "_vgene0.1_10000.txt"
+        ), header = F)))
+      }, error = function(cond) { message(paste("RerunJob: h2 ", ncta_nctb_pair, sim)) })
+    }
+    message(paste0(ncta_nctb_pair, ": ", sum(sim_res_h2_bias[, 1] == "Trait1"), " sims loaded"))
+
+    y <<- sim_res_h2_bias
+    yy <- y[which(y[, 1] == "Trait1"),]
+    temp = as.data.frame(yy)
+    beginning_labels = c('Sim','VariedParam','nQTL_Label')
+    tissue_VE_labels = c('CausalVE',paste0('NonCausalVE_ct',2:10))
+    tissue_VE_var_labels = c('CausalSE',paste0('NonCausalSE_ct',2:10))
+    colnames(temp) <- c(beginning_labels,tissue_VE_labels,tissue_VE_var_labels,'Intercept')
+    temp$Sim = sims
+    sim_dfs[[ncta_nctb_pair]] = temp
+  }
+  return(sim_dfs)
+}
+
+
+build_sim_bias_dfs <- function(ncta_nctb_pairs,mode = "noncausal_varying") {
+  t1e_dfs <- list(); correct_rejection_dfs <- list()
+  causal_bias_dfs <- list(); noncausal_bias_dfs <- list()
+  i_num <- 0
+  sim_dfs = list()
+  for (ncta_nctb_pair in ncta_nctb_pairs) {
+    i_num <- i_num + 1
+    ncta_nctb <- str_split(ncta_nctb_pair, pattern = "_")[[1]]
+    ncta <- ncta_nctb[1]
+    nctb <- ncta_nctb[2]
+    sims <- c(1:100)
+    sim_res_h2_bias <- NULL
+
+    for (sim in sims) {
+      tryCatch({
+        sim_res_h2_bias <- rbind(sim_res_h2_bias, as.matrix(fread(paste0(
+          "TCSC_varying/", n_causal_n_non_causal_pair, "/",mode,"/", ncta_nctb_pair,
+          "/Group1res_Dec_jumble_T", num_tissues, "_noadj/TCSC_JumblenQTL", tiss_comb,
+          "_variance_T", num_tissues, "_sim", sim, "_vgene0.1_10000.txt"
+        ), header = F)))
+      }, error = function(cond) { message(paste("RerunJob: h2 ", ncta_nctb_pair, sim)) })
+    }
+    message(paste0(ncta_nctb_pair, ": ", sum(sim_res_h2_bias[, 1] == "Trait1"), " sims loaded"))
+
+    y <<- sim_res_h2_bias
+    yy <- y[which(y[, 1] == "Trait1"),]
+    temp = as.data.frame(yy)
+    temp2 = temp[,4:13] # only interested in ct1 - ct10
+    temp2 <- temp2 %>% mutate(across(everything(), as.numeric))
+    #temp$label = ncta_nctb_pair
+    #temp$bias = as.numeric(temp$V4) - 0.1
+    causal = temp2 %>% select(V4) %>% rename(value = V4) %>% mutate(value = value - 0.1) # true h2 for causal is 0.1 so subtract to get bias | for non_causal, true h2 is 0 so nothing needed to be done
+    non_causal = temp2 %>% select(-V4)
+    non_causal_long = melt(non_causal,varnames = c('row','column'),value.name = 'value') # wide to long
+    non_causal_long$variable = 'non_causal'
+    causal$variable = 'causal'
+    causal = causal %>% select(variable,value)
+    long_df = rbind(causal,non_causal_long)
+    long_df$label = ncta_nctb_pair
+    sim_dfs[[ncta_nctb_pair]] = long_df
+  }
+  return(sim_dfs)
+}
+
+```
+
+
+
+
+
+## Report Values in Manuscript Text
+
+
+```{r}
+dir.create("tables/", showWarnings = FALSE)
+dir.create("Sim_full_results/", showWarnings = FALSE)
+```
+
+
+```{r}
+library(data.table)
+library(stringr)
+
+
+compute_significance_metric <- function(ncta_nctb_pair,
+                                         n_causal_n_non_causal_pair,
+                                         num_tissues,
+                                         samplesizes,
+                                         variant = c("noncausal_varying", "causal_varying"),
+                                         sims = 1:100,
+                                         p_thresh = 0.05,
+                                         mode = "h2") {
+  variant <- match.arg(variant)
+  tiss_comb <- paste(samplesizes, collapse = "_")
+
+  sim_res <- NULL
+  for (sim in sims) {
+    tryCatch({
+      path <- paste0("TCSC_varying/", n_causal_n_non_causal_pair, "/", variant, "/", ncta_nctb_pair,
+                      "/Group1res_Dec_jumble_T", num_tissues, "_noadj/TCSC_JumblenQTL",
+                      tiss_comb, "_variance_T", num_tissues, "_sim", sim,
+                      "_vgene0.1_10000.txt")
+      sim_res <- rbind(sim_res, as.matrix(fread(path, header = FALSE)))
+    }, error = function(cond) message(paste("RerunJob:", mode, sim)))
+  }
+
+  y <- sim_res
+  n_non_causal <- length(samplesizes) - 1
+  yy <- if (mode == "h2") which(y[, 1] == "Trait1") else seq_len(nrow(y))
+
+  causalVE_idx <- 4
+  noncausalVE_idx <- causalVE_idx + 1:n_non_causal
+  causalseVE_idx <- causalVE_idx + n_non_causal + 1 # skips past the coefficient block, which is n_non_causal+1 columns wide (causal + non-causal tissues)
+  noncausalseVE_idx <- causalseVE_idx + 1:n_non_causal
+
+  non_causalVE <- as.numeric(y[yy, noncausalVE_idx])
+  non_causalse_jk <- as.numeric(y[yy, noncausalseVE_idx])
+
+  p <- pnorm(q = 0, mean = non_causalVE, sd = non_causalse_jk) # one-sided Wald stat, non-causal only
+  metric <- length(which(p < p_thresh)) / length(p) * 100
+  metric_sd <- 100 * sqrt((metric / 100) * (1 - metric / 100) / length(p))
+
+  list(metric = metric, sd = metric_sd, n = length(p))
+}
+
+
+diff_of_means_test <- function(metric1, sd1, metric2, sd2) {
+  pnorm(q = 0, mean = metric1 - metric2, sd = sqrt(sd1^2 + sd2^2))
+}
+
+
+```
+
+
+```{r}
+
+### REPORT T1E lm and pval
+
+print('### T1E ###')
+
+noncausal_pairs <- c("10_5", "10_10", "10_15", "10_20", "10_25", "10_50", "10_100")
+
+ss = 200
+n_causal <- ss
+n_non_causal <- ss
+n_causal_n_non_causal_pair <- paste0(n_causal, "_", n_non_causal)
+
+num_tissues = 10
+samplesizes <- c(as.integer(n_causal), rep(n_non_causal, num_tissues - 1))
+tiss_comb <- paste(samplesizes, collapse = "_")
+n_non_causal_tissues <- length(samplesizes) - 1
+causalVE <- 4
+noncausalVE <- causalVE + 1:n_non_causal_tissues
+causalseVE <- causalVE + n_non_causal_tissues + 1
+noncausalseVE <- causalseVE + 1:n_non_causal_tissues
+
+t1e_dfs = list()
+power_dfs = list()
+counter = 0
+for (pair in noncausal_pairs){
+  counter = counter + 1
+  res = build_result_dfs(pair)
+  t1e_dfs[[counter]] = res$t1e_dfs
+  power_dfs[[counter]] = res$correct_rejection_dfs
+}
+
+t1e_dfs = do.call('rbind',t1e_dfs)
+power_dfs = do.call('rbind',power_dfs)
+
+dat = t1e_dfs %>% filter(fdr_corrected == 0)
+dat$ncta = as.numeric(dat$ncta)
+dat$nctb = as.numeric(dat$nctb)
+print(dat)
+print('Min T1E')
+print(min(dat$T1E))
+print('Max T1E')
+print(max(dat$T1E))
+
+summary(lm(T1E ~ nctb, data = dat))
+
+### REPORT T1E difference of means
+
+samplesizes <- rep(ss, num_tissues)
+n_causal_n_non_causal_pair <- paste(rep(ss, 2), collapse = "_")
+
+res1 <- compute_significance_metric(
+  ncta_nctb_pair = "10_100",
+  n_causal_n_non_causal_pair = n_causal_n_non_causal_pair,
+  num_tissues = num_tissues,
+  samplesizes = samplesizes,
+  variant = "noncausal_varying"
+)
+res2 <- compute_significance_metric(
+  ncta_nctb_pair = "10_5",
+  n_causal_n_non_causal_pair = n_causal_n_non_causal_pair,
+  num_tissues = num_tissues,
+  samplesizes = samplesizes,
+  variant = "noncausal_varying"
+)
+print('ONE SIDED DIFFERENCE BETWEEN 100 non-causal cells/donor and 5 non-causal cells / donor')
+print(diff_of_means_test(res1$metric, res1$sd, res2$metric, res2$sd)) #0.02260041
+
+
+### REPORT POWER
+print('### POWER ###')
+
+dat = power_dfs %>% filter(fdr_corrected == 0)
+dat$ncta = as.numeric(dat$ncta)
+dat$nctb = as.numeric(dat$nctb)
+
+print(dat)
+min(dat$Power)
+max(dat$Power)
+
+summary(lm(Power ~ nctb, data = dat))
+```
+
+
+```{r}
+
+### REPORT T1E lm and pval
+
+print('### T1E ###')
+
+noncausal_pairs <- c("10_5", "10_10", "10_15", "10_20", "10_25", "10_50", "10_100")
+
+ss = 900
+n_causal <- ss
+n_non_causal <- ss
+n_causal_n_non_causal_pair <- paste0(n_causal, "_", n_non_causal)
+
+num_tissues = 10
+samplesizes <- c(as.integer(n_causal), rep(n_non_causal, num_tissues - 1))
+tiss_comb <- paste(samplesizes, collapse = "_")
+n_non_causal_tissues <- length(samplesizes) - 1
+causalVE <- 4
+noncausalVE <- causalVE + 1:n_non_causal_tissues
+causalseVE <- causalVE + n_non_causal_tissues + 1
+noncausalseVE <- causalseVE + 1:n_non_causal_tissues
+
+t1e_dfs = list()
+power_dfs = list()
+counter = 0
+for (pair in noncausal_pairs){
+  counter = counter + 1
+  res = build_result_dfs(pair)
+  t1e_dfs[[counter]] = res$t1e_dfs
+  power_dfs[[counter]] = res$correct_rejection_dfs
+}
+
+t1e_dfs = do.call('rbind',t1e_dfs)
+power_dfs = do.call('rbind',power_dfs)
+
+dat = t1e_dfs %>% filter(fdr_corrected == 0)
+dat$ncta = as.numeric(dat$ncta)
+dat$nctb = as.numeric(dat$nctb)
+print(dat)
+print('Min T1E')
+print(min(dat$T1E))
+print('Max T1E')
+print(max(dat$T1E))
+
+summary(lm(T1E ~ nctb, data = dat))
+
+### REPORT T1E difference of means
+
+samplesizes <- rep(ss, num_tissues)
+n_causal_n_non_causal_pair <- paste(rep(ss, 2), collapse = "_")
+
+res1 <- compute_significance_metric(
+  ncta_nctb_pair = "10_100",
+  n_causal_n_non_causal_pair = n_causal_n_non_causal_pair,
+  num_tissues = num_tissues,
+  samplesizes = samplesizes,
+  variant = "noncausal_varying"
+)
+res2 <- compute_significance_metric(
+  ncta_nctb_pair = "10_5",
+  n_causal_n_non_causal_pair = n_causal_n_non_causal_pair,
+  num_tissues = num_tissues,
+  samplesizes = samplesizes,
+  variant = "noncausal_varying"
+)
+print('ONE SIDED DIFFERENCE BETWEEN 100 non-causal cells/donor and 5 non-causal cells / donor')
+print(diff_of_means_test(res1$metric, res1$sd, res2$metric, res2$sd)) #0.02260041
+
+
+### REPORT POWER
+print('### POWER ###')
+
+dat = power_dfs %>% filter(fdr_corrected == 0)
+dat$ncta = as.numeric(dat$ncta)
+dat$nctb = as.numeric(dat$nctb)
+
+print(dat)
+min(dat$Power)
+max(dat$Power)
+
+summary(lm(Power ~ nctb, data = dat))
+```
+
+## MAKE SUPP TABLES
+
+This is ST1, ST2, ST3, and ST4
+
+```{r}
+
+noncausal_pairs <- c("10_5", "10_10", "10_15", "10_20", "10_25", "10_50", "10_100")
+
+ss = 200
+n_causal <- ss
+n_non_causal <- ss
+n_causal_n_non_causal_pair <- paste0(n_causal, "_", n_non_causal)
+
+num_tissues = 10
+samplesizes <- c(as.integer(n_causal), rep(n_non_causal, num_tissues - 1))
+tiss_comb <- paste(samplesizes, collapse = "_")
+n_non_causal_tissues <- length(samplesizes) - 1
+causalVE <- 4
+noncausalVE <- causalVE + 1:n_non_causal_tissues
+causalseVE <- causalVE + n_non_causal_tissues + 1
+noncausalseVE <- causalseVE + 1:n_non_causal_tissues
+
+t1e_dfs = list()
+power_dfs = list()
+bias_dfs = list()
+counter = 0
+for (pair in noncausal_pairs){
+  counter = counter + 1
+  res = build_result_dfs(pair)
+  t1e_dfs[[counter]] = res$t1e_dfs
+  power_dfs[[counter]] = res$correct_rejection_dfs
+  bias_dfs[[counter]] = res$bias_dfs
+}
+
+t1e_dfs = do.call('rbind',t1e_dfs)
+power_dfs = do.call('rbind',power_dfs)
+bias_dfs = do.call('rbind',bias_dfs)
+
+ST = list()
+ST[['T1E']] = t1e_dfs
+ST[['Power']] = power_dfs
+ST[['Bias']] = bias_dfs
+library(writexl)
+write_xlsx(ST, paste0("tables/ST1_unformatted.xlsx"))
+
+
+bias_df_full = bind_rows(build_sim_bias_dfs(noncausal_pairs)) %>% rename(type = variable, bias = value) # 100 sims, 10 celltypes, 7 scenarios = 7000 rows
+bias_df_full$label = factor(bias_df_full$label,levels = noncausal_pairs)
+
+library(writexl)
+write_xlsx(build_sim_dfs(noncausal_pairs), paste0("Sim_full_results/nqtl",ss,"_noncausal_changing.xlsx"))
+
+
+bias_df_full %>% group_by(type,label) %>%
+  summarise(
+    median = median(bias, na.rm = TRUE),
+    iqr = IQR(bias, na.rm = TRUE),
+    lower_fence = quantile(bias, 0.25, na.rm = TRUE) - 1.5 * iqr,
+    upper_fence = quantile(bias, 0.75, na.rm = TRUE) + 1.5 * iqr,
+    .groups = "drop"
+  )
+
+```
+
+
+```{r}
+
+causal_pairs <- c("5_10", "10_10", "15_10", "20_10", "25_10", "50_10", "100_10")
+mode = 'causal_varying'
+ss = 200
+n_causal <- ss
+n_non_causal <- ss
+n_causal_n_non_causal_pair <- paste0(n_causal, "_", n_non_causal)
+
+num_tissues = 10
+samplesizes <- c(as.integer(n_causal), rep(n_non_causal, num_tissues - 1))
+tiss_comb <- paste(samplesizes, collapse = "_")
+n_non_causal_tissues <- length(samplesizes) - 1
+causalVE <- 4
+noncausalVE <- causalVE + 1:n_non_causal_tissues
+causalseVE <- causalVE + n_non_causal_tissues + 1
+noncausalseVE <- causalseVE + 1:n_non_causal_tissues
+
+t1e_dfs = list()
+power_dfs = list()
+bias_dfs = list()
+counter = 0
+for (pair in causal_pairs){
+  counter = counter + 1
+  res = build_result_dfs(pair,mode = mode)
+  t1e_dfs[[counter]] = res$t1e_dfs
+  power_dfs[[counter]] = res$correct_rejection_dfs
+  bias_dfs[[counter]] = res$bias_dfs
+}
+
+t1e_dfs = do.call('rbind',t1e_dfs)
+power_dfs = do.call('rbind',power_dfs)
+bias_dfs = do.call('rbind',bias_dfs)
+
+ST = list()
+ST[['T1E']] = t1e_dfs
+ST[['Power']] = power_dfs
+ST[['Bias']] = bias_dfs
+library(writexl)
+write_xlsx(ST, paste0("tables/ST2_unformatted.xlsx"))
+
+
+bias_df_full = bind_rows(build_sim_bias_dfs(causal_pairs,mode = mode)) %>% rename(type = variable, bias = value) # 100 sims, 10 celltypes, 7 scenarios = 7000 rows
+bias_df_full$label = factor(bias_df_full$label,levels = causal_pairs)
+
+library(writexl)
+write_xlsx(build_sim_dfs(causal_pairs,mode = mode), paste0("Sim_full_results/nqtl",ss,"_causal_changing.xlsx"))
+
+
+bias_df_full %>% group_by(type,label) %>%
+  summarise(
+    median = median(bias, na.rm = TRUE),
+    iqr = IQR(bias, na.rm = TRUE),
+    lower_fence = quantile(bias, 0.25, na.rm = TRUE) - 1.5 * iqr,
+    upper_fence = quantile(bias, 0.75, na.rm = TRUE) + 1.5 * iqr,
+    .groups = "drop"
+  )
+
+
+```
+
+
+```{r}
+
+noncausal_pairs <- c("10_5", "10_10", "10_15", "10_20", "10_25", "10_50", "10_100")
+
+ss = 900
+n_causal <- ss
+n_non_causal <- ss
+n_causal_n_non_causal_pair <- paste0(n_causal, "_", n_non_causal)
+
+num_tissues = 10
+samplesizes <- c(as.integer(n_causal), rep(n_non_causal, num_tissues - 1))
+tiss_comb <- paste(samplesizes, collapse = "_")
+n_non_causal_tissues <- length(samplesizes) - 1
+causalVE <- 4
+noncausalVE <- causalVE + 1:n_non_causal_tissues
+causalseVE <- causalVE + n_non_causal_tissues + 1
+noncausalseVE <- causalseVE + 1:n_non_causal_tissues
+
+t1e_dfs = list()
+power_dfs = list()
+bias_dfs = list()
+counter = 0
+for (pair in noncausal_pairs){
+  counter = counter + 1
+  res = build_result_dfs(pair)
+  t1e_dfs[[counter]] = res$t1e_dfs
+  power_dfs[[counter]] = res$correct_rejection_dfs
+  bias_dfs[[counter]] = res$bias_dfs
+}
+
+t1e_dfs = do.call('rbind',t1e_dfs)
+power_dfs = do.call('rbind',power_dfs)
+bias_dfs = do.call('rbind',bias_dfs)
+
+ST = list()
+ST[['T1E']] = t1e_dfs
+ST[['Power']] = power_dfs
+ST[['Bias']] = bias_dfs
+library(writexl)
+write_xlsx(ST, paste0("tables/ST3_unformatted.xlsx"))
+
+
+bias_df_full = bind_rows(build_sim_bias_dfs(noncausal_pairs)) %>% rename(type = variable, bias = value) # 100 sims, 10 celltypes, 7 scenarios = 7000 rows
+bias_df_full$label = factor(bias_df_full$label,levels = noncausal_pairs)
+
+library(writexl)
+write_xlsx(build_sim_dfs(noncausal_pairs), paste0("Sim_full_results/nqtl",ss,"_noncausal_changing.xlsx"))
+
+bias_df_full %>% group_by(type,label) %>%
+  summarise(
+    median = median(bias, na.rm = TRUE),
+    iqr = IQR(bias, na.rm = TRUE),
+    lower_fence = quantile(bias, 0.25, na.rm = TRUE) - 1.5 * iqr,
+    upper_fence = quantile(bias, 0.75, na.rm = TRUE) + 1.5 * iqr,
+    .groups = "drop"
+  )
+
+
+```
+
+
+```{r}
+
+causal_pairs <- c("5_10", "10_10", "15_10", "20_10", "25_10", "50_10", "100_10")
+mode = 'causal_varying'
+ss = 900
+n_causal <- ss
+n_non_causal <- ss
+n_causal_n_non_causal_pair <- paste0(n_causal, "_", n_non_causal)
+
+num_tissues = 10
+samplesizes <- c(as.integer(n_causal), rep(n_non_causal, num_tissues - 1))
+tiss_comb <- paste(samplesizes, collapse = "_")
+n_non_causal_tissues <- length(samplesizes) - 1
+causalVE <- 4
+noncausalVE <- causalVE + 1:n_non_causal_tissues
+causalseVE <- causalVE + n_non_causal_tissues + 1
+noncausalseVE <- causalseVE + 1:n_non_causal_tissues
+
+t1e_dfs = list()
+power_dfs = list()
+bias_dfs = list()
+counter = 0
+for (pair in causal_pairs){
+  counter = counter + 1
+  res = build_result_dfs(pair,mode = mode)
+  t1e_dfs[[counter]] = res$t1e_dfs
+  power_dfs[[counter]] = res$correct_rejection_dfs
+  bias_dfs[[counter]] = res$bias_dfs
+}
+
+t1e_dfs = do.call('rbind',t1e_dfs)
+power_dfs = do.call('rbind',power_dfs)
+bias_dfs = do.call('rbind',bias_dfs)
+
+ST = list()
+ST[['T1E']] = t1e_dfs
+ST[['Power']] = power_dfs
+ST[['Bias']] = bias_dfs
+library(writexl)
+write_xlsx(ST, paste0("tables/ST4_unformatted.xlsx"))
+
+
+bias_df_full = bind_rows(build_sim_bias_dfs(causal_pairs,mode = mode)) %>% rename(type = variable, bias = value) # 100 sims, 10 celltypes, 7 scenarios = 7000 rows
+bias_df_full$label = factor(bias_df_full$label,levels = causal_pairs)
+
+library(writexl)
+write_xlsx(build_sim_dfs(causal_pairs,mode = mode), paste0("Sim_full_results/nqtl",ss,"_causal_changing.xlsx"))
+
+
+bias_df_full %>% group_by(type,label) %>%
+  summarise(
+    median = median(bias, na.rm = TRUE),
+    iqr = IQR(bias, na.rm = TRUE),
+    lower_fence = quantile(bias, 0.25, na.rm = TRUE) - 1.5 * iqr,
+    upper_fence = quantile(bias, 0.75, na.rm = TRUE) + 1.5 * iqr,
+    .groups = "drop"
+  )
+
+
+
+
+```
+
+

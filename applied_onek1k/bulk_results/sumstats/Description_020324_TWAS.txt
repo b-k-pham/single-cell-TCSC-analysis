@@ -1,0 +1,270 @@
+Trait Name	Trait_Identifier	Origin	Reference	N	M	M (sumstats_ext)	Population	Signed SumStat	Prevalence	Comment	Original_files	UKBB Column Codes	Additional information on coding	all_15_cts_TWAS	h2
+BMI (Speliotes 2010)	PASS_BMI1	Finucane2015	"Speliotes et al., 2010 Nat Genet "	122033	1026921		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/GIANT_BMI_Speliotes2010_publicrelease_HapMapCeuFreq.sumstats			TRUE	0.1408
+Height (Lango Allen 2010)	PASS_Height1	Finucane2015	"Lango Allen et al., 2010 Nature "	131546	1025716		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/GIANT_HEIGHT_LangoAllen2010_publicrelease_HapMapCeuFreq.sumstats			TRUE	0.2028
+Anorexia	PASS_Anorexia	Finucane2015	"Boraska et al., 2014 Mol Psych "	32143	931185		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/GCAN.sumstats			TRUE	0.2153
+Bipolar Disorder	PASS_Bipolar_Disorder	Finucane2015	"BIP Working Group of the PGC, 2011 Nat Genet "	16731	750636		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/pgc.bip.full.2012-04.txt.gz.sumstats			TRUE	0.4705
+Coronary Artery Disease	PASS_Coronary_Artery_Disease	Finucane2015	"Schunkert et al., 2011 Nat Genet "	77209	925224		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/CARDIoGRAM.sumstats			TRUE	0.0724
+Crohn's Disease	PASS_Crohns_Disease	Finucane2015	"Jostins et al., 2012 Nature "	20883	1051515		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/daner_IBD15_1KG.sh2.CD7b.filt.gz.sumstats			TRUE	0.4723
+Ever Smoked	PASS_Ever_Smoked	Finucane2015	"TAG Consortium, 2010 Nat Genet "	74035	1060318		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/tag.eversmk.sumstats			TRUE	0.0759
+HDL	PASS_HDL	Finucane2015	"Teslovich et al., 2010 Nature"	97749	1019273		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/HDL_ONE_Eur.sumstats			TRUE	0.1362
+LDL	PASS_LDL	Finucane2015	"Teslovich et al., 2010 Nature "	93354	1017974		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/LDL_ONE_Eur.sumstats			TRUE	0.121
+Rheumatoid Arthritis	PASS_Rheumatoid_Arthritis	Finucane2015	"Okada et al., 2014 Nature "	37681	562682		EUR	YES			/groups/price/hilary/data/sumstats_raw/RA_Okada_MetaGWAS_European_NoImmunoChip_allele.txt.gz			TRUE	0.1694
+Schizophrenia	PASS_Schizophrenia	Finucane2015	"SCZ Working Group of the PGC, 2014 Nature"	70100	1083015		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/daner_PGC_SCZ43_mds9.gz.hq2.filt.gz.sumstats			TRUE	0.4512
+Triglycerides	PASS_Triglycerides	Finucane2015	"Teslovich et al., 2010 Nature"	94460	1017799		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/TG_ONE_Eur.sumstats			TRUE	0.1353
+Type 2 Diabetes	PASS_Type_2_Diabetes	Finucane2015	"Morris et al., 2012 Nat Genet "	60786	968539		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/DIAGRAM.sumstats			TRUE	0.0936
+Ulcerative Colitis	PASS_Ulcerative_Colitis	Finucane2015	"Jostins et al., 2012 Nature "	27432	1076835		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/daner_IBD15_1KG.sh2.UC8b.filt.gz.sumstats			TRUE	0.2424
+Years of Education (Rietveld 2013)	PASS_Years_of_Education1	Finucane2015	"Rietveld et al., 2013 Science"	126559	1008529		EUR	YES			/groups/price/hilary/data/sumstats_for_paper/SSGAC_EduYears_Rietveld2013.sumstats			TRUE	0.0842
+Autism Spectrum	PASS_Autism	New 2017	"PGC Cross-Disorder Group, 2013 Lancet"	10263	1173308		EUR	YES			http://www.med.unc.edu/pgc/files/resultfiles/pgcasdeuro.gz			TRUE	0.4607
+Multiple Sclerosis	PASS_Multiple_sclerosis	New 2017	"IMS Genetics Consortium, 2011 Nature"	27148	227549		EUR	YES			https://www.immunobase.org/downloads/protected_data/GWAS_Data/			TRUE	0.048
+Celiac Disease	PASS_Celiac	New 2017	"Dubois et al., 2010 Nat Genet"	15283	245449		EUR	YES			https://www.immunobase.org/downloads/protected_data/GWAS_Data/			TRUE	0.2476
+Primary Biliary Cirrhosis	PASS_Primary_biliary_cirrhosis	New 2017	"Cordell et al., 2015 Nat Commun"	13239	525775		EUR	YES			https://www.immunobase.org/downloads/protected_data/GWAS_Data/			TRUE	0.377
+Systemic Lupus Erythematosus	PASS_Lupus	New 2017	"Bentham et al., 2015 Nat Genet"	14267	654940		EUR	YES			https://www.immunobase.org/downloads/protected_data/GWAS_Data/			TRUE	0.4133
+Subject well being	PASS_SWB	New 2017	"Okbay et al., 2016 Nat Genet"	298420	477900		EUR	YES			http://ssgac.org/documents/SWB_Full.txt.gz			TRUE	0.0339
+Depressive symptoms	PASS_DS	New 2017	"Okbay et al., 2016 Nat Genet"	161460	1115394		EUR	YES			http://ssgac.org/documents/DS_Full.txt.gz			TRUE	0.0473
+Neuroticism	PASS_Neuroticism	New 2017	"Okbay et al., 2016 Nat Genet"	170911	1115394		EUR	YES			http://ssgac.org/documents/Neuroticism_Full.txt.gz			TRUE	0.0876
+Years of Education (Okbay 2016)	PASS_Years_of_Education2	New 2017	"Okbay et al., 2016 Nature"	328917	1167614		EUR	YES			http://ssgac.org/documents/EduYears_Main.txt.gz			TRUE	0.1108
+Fasting Glucose	PASS_FastingGlucose_Manning	New 2017	"Manning et. al., 2012 Nat Genet"	58074	1130214		EUR	YES		Use this file!!!	http://www.magicinvestigators.org/downloads/			TRUE	0.0978
+HbA1c	PASS_HbA1C	New 2017	"Soranzo et al., 2010 Diabetes"	46368	1105128		EUR	YES			http://www.magicinvestigators.org/downloads/			TRUE	0.0634
+Putamen Volume	PASS_ENIGMA2_MeanPutamen	New 2017	"Hibar et al., 2015 Nature"	12923	1146591		EUR	YES			http://enigma.ini.usc.edu/wp-content/uploads/E2_EVIS			TRUE	0.2927
+Age first birth	PASS_AgeFirstBirth	New 2017	"Barban et al., 2016 Nat Genet"	222037	1079425		EUR	YES			http://sociogenome.com/material/GWASresults/AgeFirstBirth_Pooled.txt.gz			TRUE	0.0617
+Number children even born	PASS_NumberChildrenEverBorn	New 2017	"Barban et al., 2016 Nat Genet"	318863	1080060		EUR	YES			http://sociogenome.com/material/GWASresults/NumberChildrenEverBorn_Pooled.txt.gz			TRUE	0.0256
+Age at menarche	PASS_Menarche2017	New 2017	"Day et al., 2017 Nat Genet"	252000	1185547		EUR	YES			http://www.reprogen.org/Menarche_1KG_NatGen2017_WebsiteUpload.zip			TRUE	0.1957
+College Education	UKB_460K.cov_EDU_COLLEGE	UKBiobank - 460K		454813	1187057		EUR	YES	0.327		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	6138-0.0~6138-0.5	College or University degree	TRUE	0.1349
+Smoking Status	UKB_460K.cov_SMOKING_STATUS	UKBiobank - 460K		457683	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20116-0.0	1=Previous; 2=Current	TRUE	0.0972
+Eczema	UKB_460K.disease_ALLERGY_ECZEMA_DIAGNOSED	UKBiobank - 460K		458699	1187057		EUR	YES	0.2312		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	6152-0.0~6152-0.4	"Hayfever, allergic rhinitis or eczema diagnosed by doctor"	TRUE	0.0675
+Asthma	UKB_460K.disease_ASTHMA_DIAGNOSED	UKBiobank - 460K		458699	1187057		EUR	YES	0.1157		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	6152-0.0~6152-0.4	Asthma diagnosed by doctor	TRUE	0.0518
+Hyperthension	UKB_460K.disease_HYPERTENSION_DIAGNOSED	UKBiobank - 460K		458554	1187057		EUR	YES	0.2713		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	6150-0.0~6150-0.3	High blood pressure diagnosed by doctor	TRUE	0.1224
+Age at Menarche (UK Biobank)	UKB_460K.repro_MENARCHE_AGE	UKBiobank - 460K		242278	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	2714-0.0	-	TRUE	0.2457
+Age at Menopause (UK Biobank)	UKB_460K.repro_MENOPAUSE_AGE	UKBiobank - 460K		143025	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	3581-0.0	-	TRUE	0.1215
+Height (UK Biobank)	UKB_460K.body_HEIGHTz	UKBiobank - 460K		458303	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	50-0.0	-	TRUE	0.6034
+BMI (UK Biobank)	UKB_460K.body_BMIz	UKBiobank - 460K		457824	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	21001-0.0	-	TRUE	0.252
+Waist-hip Ratio	UKB_460K.body_WHRadjBMIz	UKBiobank - 460K		458417	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	48-0.0/49-0.0	-	TRUE	0.1423
+Systolic Blood Pressure	UKB_460K.bp_SYSTOLICadjMEDz	UKBiobank - 460K		422771	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	4080-0.0~4080-0.1	-	TRUE	0.1966
+Diastolic Blood Pressure	UKB_460K.bp_DIASTOLICadjMEDz	UKBiobank - 460K		422771	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	4079-0.0~4079-0.1	-	TRUE	0.1959
+Heel T Score	UKB_460K.bmd_HEEL_TSCOREz	UKBiobank - 460K		445921	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	4106-0.0+4125-0.0	-	TRUE	0.3628
+Forced Vital Capacity (FVC)	UKB_460K.lung_FVCzSMOKE	UKBiobank - 460K		371949	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	3062-0.0~3062-0.2	-	TRUE	0.2068
+FEV1-FVC Ratio	UKB_460K.lung_FEV1FVCzSMOKE	UKBiobank - 460K		371949	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	3062/3063-0.0~3062/3063-0.2	-	TRUE	0.2336
+High Cholesterol	UKB_460K.disease_HI_CHOL_SELF_REP	UKBiobank - 460K		459324	1187057		EUR	YES	0.1226		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20002-0.0~20002-0.28	1473	TRUE	0.0468
+Diabetes	UKB_460K.disease_DIABETES_ANY_DIAGNOSED	UKBiobank - 460K		458265	1187057		EUR	YES	0.0528		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	2443-0.0	-	TRUE	0.0442
+Type 2 Diabetes (UK Biobank)	UKB_460K.disease_T2D	UKBiobank - 460K		459324	1187057		EUR	YES	0.04531		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	2443.0.0 + 2976-0.0	Age of diagnosis > 30	TRUE	0.043
+Eosinophil Count	UKB_460K.blood_EOSINOPHIL_COUNT	UKBiobank - 460K		439938	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30150-0.0	-	TRUE	0.1977
+High Light Scatter Reticulocyte Count	UKB_460K.blood_HIGH_LIGHT_SCATTER_RETICULOCYTE_COUNT	UKBiobank - 460K		437490	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30300-0.0	-	TRUE	0.2252
+Lymphocyte Count	UKB_460K.blood_LYMPHOCYTE_COUNT	UKBiobank - 460K		443940	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30120-0.0	-	TRUE	0.1984
+Mean Corpular Hemoglobin	UKB_460K.blood_MEAN_CORPUSCULAR_HEMOGLOBIN	UKBiobank - 460K		443686	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30050-0.0	-	TRUE	0.3039
+Mean Platelet Volume	UKB_460K.blood_MEAN_PLATELET_VOL	UKBiobank - 460K		445163	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30100-0.0	-	TRUE	0.5555
+Mean Sphered Cell Volume	UKB_460K.blood_MEAN_SPHERED_CELL_VOL	UKBiobank - 460K		437542	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30270-0.0	-	TRUE	0.246
+Monocyte Count	UKB_460K.blood_MONOCYTE_COUNT	UKBiobank - 460K		442620	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30130-0.0	-	TRUE	0.239
+Platelet Count	UKB_460K.blood_PLATELET_COUNT	UKBiobank - 460K		444382	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30080-0.0	-	TRUE	0.349
+Platelet Distribution Width	UKB_460K.blood_PLATELET_DISTRIB_WIDTH	UKBiobank - 460K		444656	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30110-0.0	-	TRUE	0.2681
+Red Blood Cell Distribution Width	UKB_460K.blood_RBC_DISTRIB_WIDTH	UKBiobank - 460K		442700	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30070-0.0	-	TRUE	0.2234
+Red Blood Cell Count	UKB_460K.blood_RED_COUNT	UKBiobank - 460K		445174	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30010-0.0	-	TRUE	0.2434
+White Blood Cell Count	UKB_460K.blood_WHITE_COUNT	UKBiobank - 460K		444502	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	30000-0.0	-	TRUE	0.1873
+Hypothyroidism	UKB_460K.disease_HYPOTHYROIDISM_SELF_REP	UKBiobank - 460K		459324	1187057		EUR	YES	0.04824		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20002-0.0~20002-0.28	1226	TRUE	0.0459
+Thyroid	UKB_460K.disease_THYROID_ANY_SELF_REP	UKBiobank - 460K		459324	1187057		EUR	YES	0.05802		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20002-0.0~20002-0.28	1224(thyroid problem (not cancer)); 1225(hyperthyroidism/thyrotoxicosis); 1226(hypothyroidism/myxoedema); 1228(thyroid radioablation therapy); 1428(thyroiditis); 1522(grave's disease); 1610 (thyroid goitre)	TRUE	0.0447
+Basal Metabolic Rate	UKB_460K.impedance_BASAL_METABOLIC_RATEz	UKBiobank - 460K		451316	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	23105-0.0	-	TRUE	0.3126
+Endocrine and Diabetes Diseases	UKB_460K.disease_ENDOCRINE_DIABETES	UKBiobank - 460K		459324	1187057		EUR	YES	0.04642		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20002-0.0~20002-0.28	1220 (diabetes); 1224 (thyroid problem); 1229 (parathyroid gland problem); 1232 (disorder of adrenal gland); 1237 (disorder or pituitary gland); 1239 (cushings syndrome); 1432 (carcinoid syndrome/tumour); 1682 (benign insulinoma)	TRUE	0.0339
+Cardiovascular Diseases	UKB_460K.disease_CARDIOVASCULAR	UKBiobank - 460K		459324	1187057		EUR	YES	0.3204		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20002-0.0~20002-0.28	1065 (hypertension); 1066 (heart/cardiac problem); 1067 (peripheral vascular disease); 1068 (venous thromboembolic disease); 1081 (stroke); 1082 (transient ischaemic attack (tia)); 1083 (subdural haemorrhage/haematoma); 1425 (cerebral aneurysm); 1473 (high cholesterol); 1493 (other venous/lymphatic disease)	TRUE	0.1049
+Respiratory and Ear-nose-throat Diseases	UKB_460K.disease_RESPIRATORY_ENT	UKBiobank - 460K		459324	1187057		EUR	YES	0.14		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20002-0.0~20002-0.28	1111 (asthma); 1112 (chronic obstructive airways disease/copd); 1113 (emphysema/chronic bronchitis); 1114 (bronchiectasis); 1115 (interstitial lung disease); 1117 (other respiratory problems); 1413 (nasal/sinus disorder); 1414 (throat or larynx disorder); 1415 (ear/vestibular disorder); 1594 (respiratory infection)	TRUE	0.0483
+Psoriasis	UKB_460K.disease_PSORIASIS	UKBiobank - 460K		459324	1187057		EUR	YES	0.0111		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20002-0.0~20002-0.28	-	TRUE	0.007
+Dermatologic Diseases	UKB_460K.disease_DERMATOLOGY	UKBiobank - 460K		459324	1187057		EUR	YES	0.04101		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20002-0.0~20002-0.28	1452 (eczema/dermatitis); 1453 (psoriasis); 1454 (blistering/desquamating skin disorder); 1455 (chronic skin ulcers); 1548 (acne/acne vulgaris); 1549 (lichen planus); 1550 (lichen sclerosis); 1625 (cellulitis); 1660 (rosacea); 1661 (vitiligo); 1667 (alopecia / hair loss); 1680 (bowen's disease)	TRUE	0.0094
+Rheumatoid Arthritis (UK Biobank)	UKB_460K.disease_RA	UKBiobank - 460K		459324	1187057		EUR	YES	0.01126		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20002-0.0~20002-0.28	-	TRUE	0.0046
+Auto Immune Traits	UKB_460K.disease_AID_ALL	UKBiobank - 460K		459324	1187057		EUR	YES	0.12		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20002-0.0~20002-0.28	1154 (ibs); 1222 (t1d); 1224 (thyroid problem); 1225 (hyperthyroidism/thyrotoxicosis); 1226 (hypothyroidism/myxoedema); 1256 (guillainBarre); 1260 (myasthenia); 1261 (ms); 1313 (as); 1372 (vasculitis); 1377 (polymyalgia); 1378 (wegeners); 1381 (sle); 1382 (sjogren); 1384 (sysSclerosis); 1437 (myasthenia); 1453 (psoriasis); 1456 (celiac); 1461 (ibd); 1462 (crohn); 1463 (uc); 1464 (ra); 1477 (psorArthritis); 1522 (grave); 1661 (vitiligo); 1667 (alopecia)	TRUE	0.0313
+Auto Immune Traits (Sure)	UKB_460K.disease_AID_SURE	UKBiobank - 460K		459324	1187057		EUR	YES	0.02348		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20002-0.0~20002-0.28	1222 (t1d); 1256 (guillainBarre); 1260 (myasthenia); 1261 (ms); 1372 (vasculitis); 1378 (wegeners); 1381 (sle); 1382 (sjogren); 1384 (sysSclerosis); 1437 (myasthenia); 1456 (celiac); 1464 (ra); 1522 (grave); 1661 (vitiligo)	TRUE	0.0068
+Hair Color	UKB_460K.pigment_HAIR	UKBiobank - 460K		452720	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	1747-0.0	1=black; 2=dark brown; 3=lightbrown; 4=blonde; 5=red	TRUE	0.4523
+Dark Brown Hair	UKB_460K.pigment_HAIR_darkbrown	UKBiobank - 460K		459324	1187057		EUR	YES	0.3711		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	1747-0.0	-	TRUE	0.1845
+Red Hair	UKB_460K.pigment_HAIR_red	UKBiobank - 460K		459324	1187057		EUR	YES	0.0428		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	1747-0.0	-	TRUE	0.1522
+Blonde Hair	UKB_460K.pigment_HAIR_blonde	UKBiobank - 460K		459324	1187057		EUR	YES	0.1059		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	1747-0.0	-	TRUE	0.1527
+Black Male Hair	UKB_460K.pigment_HAIR_blackmale	UKBiobank - 460K		209979	1187057		EUR	YES	0.1216157		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	1747-0.0	-	TRUE	0.1008
+Balding Type I	UKB_460K.body_BALDING1	UKBiobank - 460K		208336	1187057		EUR	YES	0.32		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	2395-0.0	balding pattern 1 vs. other	TRUE	0.2154
+Balding Type IV	UKB_460K.body_BALDING4	UKBiobank - 460K		208336	1187057		EUR	YES	0.18		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	2395-0.0	balding pattern 4 vs. other	TRUE	0.1884
+Skin Color	UKB_460K.pigment_SKIN	UKBiobank - 460K		453609	1187057		EUR	YES	0.758		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	1717-0.0	very fair/fair vs. other	TRUE	0.1896
+Tanning	UKB_460K.pigment_TANNING	UKBiobank - 460K		449984	1187057		EUR	YES	0.614		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	1727-0.0	very/moderately tanned vs. mildly/occasionanlly/never tanned	TRUE	0.172
+Sunburn Occasion	UKB_460K.pigment_SUNBURN	UKBiobank - 460K		344229	1187057		EUR	YES	0.46		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	1737-0.0	any sunburn occasion or not	TRUE	0.0915
+Neuroticism (UK Biobank)	UKB_460K.mental_NEUROTICISM	UKBiobank - 460K		372066	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20127-0.0	neuroticism score	TRUE	0.1113
+Never Eat Wheat	UKB_460K.other_NO_WHEAT	UKBiobank - 460K		458150	1187057		EUR	YES	0.0274		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	6144-0.0~6144-0.3	never eat wheat products or not	TRUE	0.0031
+Morning Person	UKB_460K.other_MORNINGPERSON	UKBiobank - 460K		410520	1187057		EUR	YES	0.63		/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	1180-0.0	a more morning person vs. a more evening person	TRUE	0.1002
+Years of Education (UK Biobank)	UKB_460K.cov_EDU_YEARS	UKBiobank - 460K		454813	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	6138-0.0~6138-0.5	"College or University degree = 20 years; A levels/AS levels or equivalent = 13 years; O levels/GCSEs or equivalent = 10 years; CSEs or equivalent = 10 years; NVQ or HND or HNC or equivalent = 19 years; Other professional qualifications eg: nursing, teaching = 15 years; None of the above = 7 years; Prefer not to answer = NA 
+(Phenotype construction based on Okbay et al. 2016 Nature, Tables S1.2 and S1.14)"	TRUE	0.1299
+AlanineAminotransferase	UKB_460K.biochemistry_AlanineAminotransferase	UKBiobank - 460K		431882	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30620-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1045
+Albumin	UKB_460K.biochemistry_Albumin	UKBiobank - 460K		398112	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30600-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1325
+AlkalinePhosphatase	UKB_460K.biochemistry_AlkalinePhosphatase	UKBiobank - 460K		433862	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30610-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.2861
+ApolipoproteinA	UKB_460K.biochemistry_ApolipoproteinA	UKBiobank - 460K		396008	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30630-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.2567
+ApolipoproteinB	UKB_460K.biochemistry_ApolipoproteinB	UKBiobank - 460K		433225	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30640-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1812
+AspartateAminotransferase	UKB_460K.biochemistry_AspartateAminotransferase	UKBiobank - 460K		430982	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30650-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.104
+Calcium	UKB_460K.biochemistry_Calcium	UKBiobank - 460K		397453	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30680-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1229
+Cholesterol	UKB_460K.biochemistry_Cholesterol	UKBiobank - 460K		435137	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30690-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1346
+CreactiveProtein	UKB_460K.biochemistry_CreactiveProtein	UKBiobank - 460K		429526	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30710-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1029
+Creatinine	UKB_460K.biochemistry_Creatinine	UKBiobank - 460K		434158	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30700-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1886
+CystatinC	UKB_460K.biochemistry_CystatinC	UKBiobank - 460K		433200	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30720-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.2617
+DirectBilirubin	UKB_460K.biochemistry_DirectBilirubin	UKBiobank - 460K		367717	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30660-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.3153
+GammaGlutamyltransferase	UKB_460K.biochemistry_GammaGlutamyltransferase	UKBiobank - 460K		431097	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30730-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1294
+Glucose	UKB_460K.biochemistry_Glucose	UKBiobank - 460K		393767	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30740-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.0611
+HbA1c	UKB_460K.biochemistry_HbA1c	UKBiobank - 460K		411840	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30750-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1765
+HDLcholesterol	UKB_460K.biochemistry_HDLcholesterol	UKBiobank - 460K		397612	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30760-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.3174
+IGF1	UKB_460K.biochemistry_IGF1	UKBiobank - 460K		432292	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30770-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.243
+LDLdirect	UKB_460K.biochemistry_LDLdirect	UKBiobank - 460K		434347	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30780-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1294
+LipoproteinA	UKB_460K.biochemistry_LipoproteinA	UKBiobank - 460K		346782	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30790-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1847
+Phosphate	UKB_460K.biochemistry_Phosphate	UKBiobank - 460K		397561	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30810-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.116
+SHBG	UKB_460K.biochemistry_SHBG	UKBiobank - 460K		391848	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30830-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.234
+TestosteroneMale	UKB_460K.biochemistry_Testosterone_Male	UKBiobank - 460K		196813	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30850-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.2127
+TotalBilirubin	UKB_460K.biochemistry_TotalBilirubin	UKBiobank - 460K		429423	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30840-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.3721
+TotalProtein	UKB_460K.biochemistry_TotalProtein	UKBiobank - 460K		397652	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30860-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1523
+Triglycerides	UKB_460K.biochemistry_Triglycerides	UKBiobank - 460K		431952	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30870-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1761
+Urate	UKB_460K.biochemistry_Urate	UKBiobank - 460K		434570	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30880-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.217
+Urea	UKB_460K.biochemistry_Urea	UKBiobank - 460K		433620	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30670-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.113
+VitaminD	UKB_460K.biochemistry_VitaminD	UKBiobank - 460K		415700	1187344		EUR	YES			/n/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite_imp_v3_lipids/	30890-0.0+30897-0.0	remove ID with value outside mean +/-4sd	TRUE	0.1035
+ADHD	PASS_ADHD_Demontis2018	New 2019	Demontis et al. 2019 Nat Genet	55374	1059324		EUR	YES			???			TRUE	0.2268
+Adult Onset Asthma	PASS_AdultOnsetAsthma_Ferreira2019	New 2019	Ferreira et al. 2019 AJHG	327253	350506		EUR	YES			???			TRUE	0.0364
+Age of Drinking Initiation	PASS_AgeOfInitiation_Liu2019	New 2019	Liu et al. 2019 Nat Genet	257835	352753		EUR	YES			???			TRUE	0.0478
+Alzheimer's Disease	PASS_Alzheimers_Jansen2019	New 2019	Jansen et al. 2019 Nat Genet	433886	1165655		EUR	YES			???			TRUE	0.0115
+Maternal Alzheimer's Disease	PASS_AlzheimersMaternal_Marioni2018	New 2019	Marioni et al. 2018 Translational Psychiatry	288676	1173874		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.0074
+Paternal Alzheimer's Disease	PASS_AlzheimersPaternal_Marioni2018	New 2019	Marioni et al. 2018 Translational Psychiatry	260279	1173877		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.0031
+Alzheimer's Disease Proxy	PASS_AlzheimersProxy_Marioni2018	New 2019	Marioni et al. 2018 Translational Psychiatry	388324	1173874		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.0155
+Atrial Fibrilation	PASS_AtrialFibrillation_Nielsen2018	New 2019	Nielsen et al. 2018 AJHG	1030836	1186534		EUR	YES			???			TRUE	0.0202
+Bipolar and/or Schizophrenia	PASS_BDSCZ_Ruderfer2018	New 2019	Ruderfer et al. 2018 Cell	107620	1103021		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.3394
+Bipolar Disorder	PASS_BipolarDisorder_Ruderfer2018	New 2019	Ruderfer et al. 2018 Cell	41653	1078796		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.3532
+Bipolar Disorder	PASS_BIP_Stahl2019	New 2019	Stahl et al. 2019 Nat Genet	46423	1184385		EUR	YES			???			TRUE	0.3872
+Cardioembolic Stroke	PASS_CardioembolicStroke_Malik2018	New 2019	Malik et al. 2018 Nat Genet	211763	1171029		EUR	YES			???			TRUE	0.0139
+Crohn's Disease	PASS_CD_deLange2017	New 2019	de Lange et al. 2017 Nat Genet	40266	1150097		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.4168
+Child Onset Asthma	PASS_ChildOnsetAsthma_Ferreira2019	New 2019	Ferreira et al. 2019 AJHG	314633	350334		EUR	YES			???			TRUE	0.048
+Cigarattes per Day	PASS_CigarettesPerDay_Liu2019	New 2019	Liu et al. 2019 Nat Genet	257073	352680		EUR	YES			???			TRUE	0.0632
+Depressed Affect	PASS_DepressedAffect_Nagel2018	New 2019	Nagel et al. 2018 Nat Genet	355519	1122297		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.088
+Depression	PASS_Depression_Nagel2018	New 2019	Nagel et al. 2018 Nat Genet	374397	1121949		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.0459
+Drinks per Week	PASS_DrinksPerWeek_Liu2019	New 2019	Liu et al. 2019 Nat Genet	527299	352681		EUR	YES			???			TRUE	0.0475
+General Risk Tolerance	PASS_GeneralRiskTolerance_KarlssonLinner2019	New 2019	Karlsson Linner et al. 2019 Nat Genet	466571	629328		EUR	YES			???			TRUE	0.0515
+IBD	PASS_IBD_deLange2017	New 2019	de Lange et al. 2017 Nat Genet	59957	1150510		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.2953
+Insomnia	PASS_Insomnia_Jansen2019	New 2019	Jansen et al. 2019 Nat Genet	383948	1117678		EUR	YES			???			TRUE	0.0456
+Intelligence	PASS_Intelligence_SavageJansen2018	New 2019	Savage et al. 2018 Nat Genet	264193	1134136		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.1838
+Ischemic Stroke	PASS_IschemicStroke_Malik2018	New 2019	Malik et al. 2018 Nat Genet	440328	1171472		EUR	YES			???			TRUE	0.0134
+Large Artery Stroke	PASS_LargeArteryStroke_Malik2018	New 2019	Malik et al. 2018 Nat Genet	150765	1173272		EUR	YES			???			TRUE	0.0015
+Long Sleep Duation	PASS_LongSleepDuration_Dashti2019	New 2019	Dashti et al. 2019 Nat Comm	339926	1187002		EUR	YES			???			TRUE	0.0291
+Major depressive disorder	PASS_MDD_Howard2019	New 2019	Howard et al. 2019 Nat Neuro	378761	1158834		EUR	YES			???			TRUE	0.079
+Major depressive disorder	PASS_MDD_Wray2018	New 2019	Wray et al. 2018 Nat Genet	170229	1081131		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.0774
+Medication Use	PASS_MedicationUse_Wu2019	New 2019	Wu et al. 2019 Nat Comm	78808	1122710		EUR	YES			???			TRUE	0.1461
+Neuroticism	PASS_Neuroticism_Nagel2018	New 2019	Nagel et al. 2018 Nat Genet	383659	1131567		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.103
+Ovarian Cancer	PASS_OvarianCancer	New 2019	Phelan et al. 2017 Nat Genet	66450	1187310		EUR	YES			/n/groups/price/sasha/SUMM/CANCER + flip Z score			TRUE	0.0516
+Prostate Cancer	PASS_ProstateCancer	New 2019	Schumacher et al. 2018 Nat Genet	72729	1021671		EUR	YES			/n/groups/price/sasha/SUMM/CANCER			TRUE	0.1303
+Reaction Time	PASS_ReactionTime_Davies2018	New 2019	Davies et al. 2018 Nat Comm	300486	1184171		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.0813
+Schizophrenia	PASS_Schizophrenia_Pardinas2018	New 2019	Pardinas et al. 2018 Nat Genet	94437	984069		EUR	YES			???			TRUE	0.4486
+Schizophrenia	PASS_Schizophrenia_Ruderfer2018	New 2019	Ruderfer et al. 2018 Cell	65967	1085765		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.4229
+Schizophrenia vs Bipolar	PASS_SCZvsBD_Ruderfer2018	New 2019	Ruderfer et al. 2018 Cell	38855	1051136		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.2642
+Short Sleep Duration	PASS_ShortSleepDuration_Dashti2019	New 2019	Dashti et al. 2019 Nat Comm	446118	1187001		EUR	YES			???			TRUE	0.0459
+Sleep Duration	PASS_SleepDuration_Dashti2019	New 2019	Dashti et al. 2019 Nat Comm	446118	1186994		EUR	YES			???			TRUE	0.0669
+Small Vessel Stroke	PASS_SmallVesselStroke_Malik2018	New 2019	Malik et al. 2018 Nat Genet	198048	1171041		EUR	YES			???			TRUE	0.0059
+Smoking Cessation	PASS_SmokingCessation_Liu2019	New 2019	Liu et al. 2019 Nat Genet	304846	352696		EUR	YES			???			TRUE	0.0322
+Smoking Initiation	PASS_SmokingInitiation_Liu2019	New 2019	Liu et al. 2019 Nat Genet	621617	348380		EUR	YES			???			TRUE	0.0707
+Stroke	PASS_Stroke_Malik2018	New 2019	Malik et al. 2018 Nat Genet	198048	1171041		EUR	YES			???			TRUE	0.0059
+Ulcerative Colitis	PASS_UC_deLange2017	New 2019	de Lange et al. 2017 Nat Genet	45975	1150227		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.2441
+Verbal Numeric Reasoning	PASS_VerbalNumericReasoning_Davies2018	New 2019	Davies et al. 2018 Nat Comm	168033	1184171		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.2069
+Worry	PASS_Worry_Nagel2018	New 2019	Nagel et al. 2018 Nat Genet	345850	1122297		EUR	YES			/n/groups/price/sasha/SUMM			TRUE	0.0892
+"Number children even born (UKBB, pooled)"	UKB_460K.repro_NumberChildrenEverBorn_Pooled	UKBiobank - 460K		456500	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	2405.0.0+2734.0.0		TRUE	0.0408
+Cancer (all)	UKB_460K.cancer_ALL	UKBiobank - 460K		459324	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20001.0.X+40006.0.X+40013.0.X		TRUE	0.0149
+"Number children even born (UKBB, female)"	UKB_460K.repro_AgeFirstBirth_Female	UKBiobank - 460K		169434	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	2734.0.0		TRUE	0.1408
+Prostate Cancer (UKBB)	UKB_460K.cancer_PROSTATE	UKBiobank - 460K		459324	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20001.0.X+40006.0.X+40013.0.X		TRUE	0.0124
+Breast Cancer (UKBB)	UKB_460K.cancer_BREAST	UKBiobank - 460K		459324	1187057		EUR	YES			/groups/price/UKBiobank/sumstats/bolt_460K_selfRepWhite/	20001.0.X+40006.0.X+40013.0.X		TRUE	0.0136
+Autism Spectrum (Grove et al)	PASS_Autism_Grove2019	New 2021	NG_Grove_2019_autism	46351	1041761	5524930	EUR	YES		Previous identifier PASS_Autism2	https://ipsych.dk/en/research/downloads/data-download-agreement-ipsych-pgc-asd-nov2017/			TRUE	0.1935
+Anorexia nervosa	PASS_AnorexiaNervosa_Watson2019	New 2021	NG_Watson_2019_anorexiaGWAS	72517	916409	7329371	EUR	YES						TRUE	0.1791
+Alzheimer’s disease	PASS_Alzheimers_deRojas2021	New 2021	NC_deRojas_2021_ADGWAS	409435	1186517	14197665	EUR	YES		Meta-analysis case-control + AD-by-proxy				TRUE	0.0207
+Multisite Chronic Pain (Male)	PASS_MCPmale_Johnston2021	New 2021	PG_Johnston_2021_sexstratifiedUKBBpainGWAS	178556	1166987	8748824	EUR	YES						TRUE	0.0677
+Multisite Chronic Pain (Female)	PASS_MCPfemale_Johnston2021	New 2021	PG_Johnston_2021_sexstratifiedUKBBpainGWAS	209093	1166987	8748824	EUR	YES						TRUE	0.0852
+Total surface area (SA) of the human cerebral cortex	PASS_SA_Grasby2020	New 2021	Science_Grasby_2020_corteximagingGWAS	33992	1164209	7910008	EUR	YES		34 regional-specific quantities not included				TRUE	0.3054
+Average thickness (TH) of the human cerebral cortex	PASS_TH_Grasby2020	New 2021	Science_Grasby_2020_corteximagingGWAS	33992	1164035	7957603	EUR	YES		34 regional-specific quantities not included				TRUE	0.2419
+Average fractional anisotropy (FA)	PASS_FA_Zhao2021	New 2021	Science_Zhao_2021_braindMRIGWAS	34024	1134964	8144021	EUR	YES		DTI model-derived parameters; averaged over 21 predefined cerebral white matter tracts across the whole brain; 21 tract-specified quantifies not included				TRUE	0.3322
+Average mean diffusivity (MD)	PASS_MD_Zhao2021	New 2021	Science_Zhao_2021_braindMRIGWAS	34024	1134964	8144027	EUR	YES		DTI model-derived parameters; averaged over 21 predefined cerebral white matter tracts across the whole brain; 21 tract-specified quantifies not included				TRUE	0.3216
+Average axial diffusivity (AD)	PASS_AD_Zhao2021	New 2021	Science_Zhao_2021_braindMRIGWAS	34024	1134964	8144027	EUR	YES		DTI model-derived parameters; averaged over 21 predefined cerebral white matter tracts across the whole brain; 21 tract-specified quantifies not included				TRUE	0.3072
+Average radial diffusivity (RD)	PASS_RD_Zhao2021	New 2021	Science_Zhao_2021_braindMRIGWAS	34024	1134964	8144028	EUR	YES		DTI model-derived parameters; averaged over 21 predefined cerebral white matter tracts across the whole brain; 21 tract-specified quantifies not included				TRUE	0.3262
+Average mode of anisotropy (MO)	PASS_MO_Zhao2021	New 2021	Science_Zhao_2021_braindMRIGWAS	34024	1134965	8144026	EUR	YES		DTI model-derived parameters; averaged over 21 predefined cerebral white matter tracts across the whole brain; 21 tract-specified quantifies not included				TRUE	0.2535
+Nucleus accumbens volume	PASS_AccumbensVol_Satizabal2019	New 2021	NG_Satizabal_2019_brainstructureGWAS	37741	1146368	7072354	EUR	YES						TRUE	0.1892
+Amygdala volume	PASS_AmygdalaVol_Satizabal2019	New 2021	NG_Satizabal_2019_brainstructureGWAS	37741	1145898	7066804	EUR	YES						TRUE	0.0919
+Brainste volume	PASS_BrainstemVol_Satizabal2019	New 2021	NG_Satizabal_2019_brainstructureGWAS	37741	1147101	7049062	EUR	YES						TRUE	0.318
+Caudate nucleus volume	PASS_CaudateVol_Satizabal2019	New 2021	NG_Satizabal_2019_brainstructureGWAS	37741	1142297	6778918	EUR	YES						TRUE	0.2509
+Globus pallidus volume	PASS_PallidumVol_Satizabal2019	New 2021	NG_Satizabal_2019_brainstructureGWAS	37741	1145873	7066192	EUR	YES						TRUE	0.1659
+Putamen volume	PASS_PutamenVol_Satizabal2019	New 2021	NG_Satizabal_2019_brainstructureGWAS	37741	1142529	6785508	EUR	YES						TRUE	0.2594
+Thalamus volume	PASS_ThalamusVol_Satizabal2019	New 2021	NG_Satizabal_2019_brainstructureGWAS	37741	1145910	7067470	EUR	YES						TRUE	0.1761
+Basophil count (Baso)	PASS_Baso_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201413	38464765	EUR	YES						TRUE	0.0485
+Basophil percentage (BasoP)	PASS_BasoP_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201413	38465381	EUR	YES						TRUE	0.0377
+Eosinophil count (Eosino)	PASS_Eosino_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201401	38465423	EUR	YES						TRUE	0.1412
+Eosinophil percentage (EosinoP)	PASS_EosinoP_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201405	38465628	EUR	YES						TRUE	0.1349
+Hematocrit (HCT)	PASS_HCT_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201412	38462417	EUR	YES						TRUE	0.1286
+Hemoglobin (HGB)	PASS_HGB_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201405	38461511	EUR	YES						TRUE	0.1303
+High light scatter reticulocyte count (HLR)	PASS_HLR_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201386	38452343	EUR	YES						TRUE	0.1528
+High light scatter reticulocyte percentage (HLRP)	PASS_HLRP_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201386	38451854	EUR	YES						TRUE	0.1518
+Immature Reticulocyte Fraction (IRF)	PASS_IRF_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201394	38450046	EUR	YES						TRUE	0.0994
+Lymphocyte count (Lym)	PASS_Lym_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201406	38466070	EUR	YES						TRUE	0.1516
+Lymphocyte percentage (LymP)	PASS_LymP_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201412	38465761	EUR	YES						TRUE	0.1139
+Mean Corpuscular Hemoglobin (MCH)	PASS_MCH_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201252	38454779	EUR	YES						TRUE	0.1936
+Mean Corpuscular Hemoglobin Concentration (MCHC)	PASS_MCHC_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201404	38462528	EUR	YES						TRUE	0.0646
+Mean Corpuscular Volume (MCV)	PASS_MCV_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201292	38455853	EUR	YES						TRUE	0.2154
+Monocyte count (Mono)	PASS_Mono_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201374	38462752	EUR	YES						TRUE	0.1729
+Monocyte percentage (MonoP)	PASS_MonoP_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201371	38463502	EUR	YES						TRUE	0.1448
+Mean platelet volume (MPV)	PASS_MPV_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201216	38453358	EUR	YES						TRUE	0.2284
+Mean reticulocyte volume (MRV)	PASS_MRV_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201351	38450493	EUR	YES						TRUE	0.1702
+Mean sphered corpuscular volume (MSCV)	PASS_MSCV_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201334	38451085	EUR	YES						TRUE	0.213
+Neutrophil count (Neutro)	PASS_Neutro_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201384	38464981	EUR	YES						TRUE	0.1182
+Neutrophil percentage (NeutroP)	PASS_NeutroP_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201400	38466001	EUR	YES						TRUE	0.1058
+Procalcitonin (PCT)	PASS_PCT_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201367	38453117	EUR	YES						TRUE	0.1773
+Platelet Distribution Width (PDW)	PASS_PDW_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201321	38454104	EUR	YES						TRUE	0.153
+Platelet count (Plt)	PASS_Plt_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201382	38453746	EUR	YES						TRUE	0.1982
+Red blood cell count (RBC)	PASS_RBC_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201393	38462771	EUR	YES						TRUE	0.1679
+Red blood cell distribution width - coefficient of variation (RDWCV)	PASS_RDWCV_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201357	38458581	EUR	YES						TRUE	0.1555
+Reticulocyte count (RTC)	PASS_RTC_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201383	38449772	EUR	YES						TRUE	0.1491
+Reticulocyte percentage (RTCP)	PASS_RTCP_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201382	38449725	EUR	YES						TRUE	0.1466
+White blood cell count (WBC)	PASS_WBC_Vuckovic2020	New 2021	Cell_Vuckovic_2020_bloodcellGWAS	563085	1201388	38463797	EUR	YES						TRUE	0.1405
+Glaucoma	PASS_Glaucoma_Craig2020	New 2021	NG_Craig_2020_glaucomaGWAS	351696	1179165	8002430	EUR	YES						TRUE	0.0652
+Fetal Birth Weight	PASS_FetalBirthWeight_Warrington2019	New 2021	NG_Warrington_2019_birthweightGWAS	286873	1183818	13101698	EUR	YES						TRUE	0.0967
+Maternal Birth Weight	PASS_MaternalBirthWeight_Warrington2019	New 2021	NG_Warrington_2019_birthweightGWAS	210260	1185047	12443958	EUR	YES						TRUE	0.1026
+Myopia	PASS_Myopia_Hysi2020	New 2021	NG_Hysi_2020_refractiveerrorGWAS	258995	1179004	8702033	EUR	YES						TRUE	0.2518
+Osteoarthritis in Hip (HipOA)	PASS_HipOA_Tachmazidou2019	New 2021	NG_Tachmazidou_2019_osteoarthritisGWAS	393873	593331	28508421	EUR	YES						TRUE	0.0333
+Osteoarthritis in Knee (KneeOA)	PASS_KneeOA_Tachmazidou2019	New 2021	NG_Tachmazidou_2019_osteoarthritisGWAS	403124	593333	28737699	EUR	YES						TRUE	0.0397
+Osteoarthritis in Hip or Knee (HipKneeOA)	PASS_HipKneeOA_Tachmazidou2019	New 2021	NG_Tachmazidou_2019_osteoarthritisGWAS	417596	593334	29005483	EUR	YES						TRUE	0.043
+Osteoarthritis anywhere (OA)	PASS_OA_Tachmazidou2019	New 2021	NG_Tachmazidou_2019_osteoarthritisGWAS	455221	593336	29875212	EUR	YES						TRUE	0.0461
+Liver Volume (LiverVol)	PASS_LiverVol_Liu2021	New 2021	Elife_Liu_2021_abdominalMRIGWAS	32860	1176017	8730917	EUR	YES						TRUE	0.2306
+Spleen Volume (SpleenVol)	PASS_SpleenVol_Liu2021	New 2021	Elife_Liu_2021_abdominalMRIGWAS	32860	1176017	8730917	EUR	YES						TRUE	0.2258
+Lung Volume (LungVol)	PASS_LungVol_Liu2021	New 2021	Elife_Liu_2021_abdominalMRIGWAS	32860	1176017	8730917	EUR	YES						TRUE	0.2276
+Pancreas Volume (PancreasVol)	PASS_PancreasVol_Liu2021	New 2021	Elife_Liu_2021_abdominalMRIGWAS	31758	1176017	8730917	EUR	YES						TRUE	0.1915
+Kidney Volume (KidneyVol)	PASS_KidneyVol_Liu2021	New 2021	Elife_Liu_2021_abdominalMRIGWAS	32860	1176017	8730917	EUR	YES						TRUE	0.2873
+Visceral Adipose Volume (ViscAdiposeVol)	PASS_ViscAdiposeVol_Liu2021	New 2021	Elife_Liu_2021_abdominalMRIGWAS	32860	1176017	8730917	EUR	YES						TRUE	0.2098
+Subcutaneous Adipose Volume (SubAdiposeVol)	PASS_SubAdiposeVol_Liu2021	New 2021	Elife_Liu_2021_abdominalMRIGWAS	32860	1176017	8730917	EUR	YES						TRUE	0.211
+Liver Fat	PASS_LiverFat_Liu2021	New 2021	Elife_Liu_2021_abdominalMRIGWAS	32858	1176017	8730917	EUR	YES						TRUE	0.1713
+Liver Iron	PASS_LiverIron_Liu2021	New 2021	Elife_Liu_2021_abdominalMRIGWAS	32858	1176017	8730917	EUR	YES						TRUE	0.0557
+Pancreas Fat	PASS_PancreasFat_Liu2021	New 2021	Elife_Liu_2021_abdominalMRIGWAS	25617	1176017	8730917	EUR	YES						TRUE	0.152
+Pancreas Iron	PASS_PancreasIron_Liu2021	New 2021	Elife_Liu_2021_abdominalMRIGWAS	25617	1176017	8730917	EUR	YES						TRUE	0.0783
+Forced expiratory volume in 1 second	PASS_FEV1_Shrine2019	New 2021	NG_Shrine_2019_lungfunctionGWAS	392014	1184081	19814084	EUR	Yes						TRUE	0.1551
+Forced vital capacity	PASS_FVC_Shrine2019	New 2021	NG_Shrine_2019_lungfunctionGWAS	391761	1184082	19815285	EUR	Yes						TRUE	0.1525
+FEV1-FVC ratio	PASS_FEV1FVC_Shrine2019	New 2021	NG_Shrine_2019_lungfunctionGWAS	391977	1184081	19814169	EUR	Yes						TRUE	0.1523
+Peak expiratory flow	PASS_PEF_Shrine2019	New 2021	NG_Shrine_2019_lungfunctionGWAS	345265	1183952	14903703	EUR	Yes						TRUE	0.132
+Aging (healthspan / parental lifespan / longevity)	PASS_Aging_Timmers2020	New 2021	NC_Timmers_2020_agingGWAS	709709	1148632	7320283	EUR	Yes						TRUE	0.0228
+Basophil Count (Baso)	PASS_Baso_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	62076	924731	4065081	EAS	YES						TRUE	0.0524
+Blood Sugar	PASS_BS_Kanai_EAS	New 2021	NG_Kanai_2018_BBJ	93146	924731	4065081	EAS	YES						TRUE	0.0404
+Diastolic Blood Pressure	PASS_DBP_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	136615	924731	4065081	EAS	YES						TRUE	0.0498
+Estimated Glomerular Filtration Rate	PASS_EGFR_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	143658	924731	4065081	EAS	YES						TRUE	0.0843
+Eosinophil Count (Eosino)	PASS_Eosino_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	62076	924731	4065081	EAS	YES						TRUE	0.0645
+Hemoglobin A1c	PASS_HbA1c_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	42790	924731	4065081	EAS	YES						TRUE	0.0877
+Hemoglobin (HGB)	PASS_Hb_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	108769	924731	4065081	EAS	YES						TRUE	0.06
+High Density Lipoprotein	PASS_HDL_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	70657	924731	4065081	EAS	YES						TRUE	0.1459
+Height	PASS_Height_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	151569	873098	4529815	EAS	YES						TRUE	0.3626
+Hematocrit	PASS_Ht_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	108757	924731	4065081	EAS	YES						TRUE	0.0645
+Low Density Lipoprotein	PASS_LDL_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	72866	924731	4065081	EAS	YES						TRUE	0.0648
+Lymphocyte count (Lym)	PASS_Lym_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	62076	924731	4065081	EAS	YES						TRUE	0.0704
+Mean corpuscular hemoglobin concentration (MCHC)	PASS_MCHC_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	108728	924731	4065081	EAS	YES						TRUE	0.0505
+Mean corpuscular hemoglobin	PASS_MCH_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	108054	924730	4065081	EAS	YES						TRUE	0.1396
+Mean corpuscular volume (MCV)	PASS_MCV_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	108256	924731	4065081	EAS	YES						TRUE	0.1576
+Monocyte count (Mono)	PASS_Mono_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	62076	924731	4065081	EAS	YES						TRUE	0.0729
+Neutrophil count (Neutro)	PASS_Neutro_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	62076	924731	4065081	EAS	YES						TRUE	0.101
+Platelet count (Plt)	PASS_Plt_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	108208	924731	4065081	EAS	YES						TRUE	0.1327
+Red blood cell count (RBC)	PASS_RBC_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	108794	924731	4065081	EAS	YES						TRUE	0.1024
+Systolic blood pressure (SBP)	PASS_SBP_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	136597	923908	4061877	EAS	YES						TRUE	0.0675
+Total cholesterol	PASS_TC_Kanai_EAS	New 2021	NG_Kanai_2018_BBJ	128305	924731	4065081	EAS	YES						TRUE	0.0548
+Triglyceride	PASS_TG_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	105597	924730	4065081	EAS	YES						TRUE	0.1082
+White blood cell count (WBC)	PASS_WBC_Kanai2018_EAS	New 2021	NG_Kanai_2018_BBJ	107964	924731	4065081	EAS	YES						TRUE	0.0908
+Atrial Fibrillation	PASS_AtrialFibrillation_Low2017_EAS	New 2021	NG_Low_2017_JapaneseAtrialFibGWAS	36792	927857	4078457	EAS	YES						TRUE	0.1249
+Body Mass Index	PASS_BMI_Akiyama2017_EAS	New 2021	NG_Akiyama_2017_JapaneseBMIGWAS	158284	924731	4065081	EAS	YES						TRUE	0.1447
+Colorectal Cancer	PASS_ColorectalCancer_Tanikawa_EAS	New 2021	Carcinogenesis_Tanikawa_2018_JapaneseCRCGWAS	33870	918007	4038947	EAS	YES						TRUE	0.0563
+Major Depressive Disorder	PASS_MDD_CONVERGE2015_EAS	New 2021	Nature_2015_CONVERGE_ChineseMDDGWAS	10640	947520	4669753	EAS	YES						TRUE	0.2578
+Age at Menarche	PASS_Menarche_Horikoshi2018_EAS	New 2021	NC_Horikoshi_2018_JapaneseReproGWAS	67029	908246	4317389	EAS	YES						TRUE	0.0993
+Age at Menopause	PASS_Menopause_Horikoshi2018_EAS	New 2021	NC_Horikoshi_2018_JapaneseReproGWAS	43861	908246	4317389	EAS	YES						TRUE	0.0866
+Primary Open Angle Glaucoma	PASS_POAG_Shiga2018_EAS	New 2021	HumMolGenet_Shiga_2018_JapanesePOAGGWAS	22795	925065	4067960	EAS	YES						TRUE	0.0854
+Rheumatoid Arthritis	PASS_RA_Okada2013_EAS	New 2021	Nature_Okada_2013_JapaneseRAGWAS	22363	984340	4054450	EAS	YES						TRUE	0.1362
+Schizophrenia	PASS_Schizophrenia_Lam2019_EAS	New 2021	NG_Lam_2019_ChineseSCZGWAS	14921	920222	4903440	EAS	YES						TRUE	0.8165
+Type 2 Diabetes	PASS_T2D_Suzuki_EAS	New 2021	NG_Suzuki_2019_T2DGWASJapan	191523	1034748	7753148	EAS	YES						TRUE	0.0898
+Bipolar Disorder	PASS_BIP_Mullins2021	Added 121621	NG_Mullins_2021	413466	1163185	7608181	EUR	YES						TRUE	0.0708
