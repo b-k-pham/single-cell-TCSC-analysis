@@ -58,8 +58,8 @@ for sim in {1..100}; do bash TCSC_sim_pipeline_cta_ctb_cluster.sh $sim 10 20 200
 
 Step 8 reads the results from `causal_varying/` and `noncausal_varying/`. Copy them there when all of step 7 has finished (`10_10` goes in both). Run the following snippet from `simulations/`. 
 
-[!WARNING]
-Running the snippet below overwrites the results included in this repository.
+> [!WARNING]
+> Running the snippet below overwrites the results included in this repository.
 
 ```bash
 for n in 200 900; do
