@@ -39,8 +39,8 @@ Before step 6, check that GCTA runs on your system. If it crashes, the gene mode
 
 Before step 6, replace the placeholders in the Slurm scripts in `step6_gene_models/` and `step7_twas_coreg_tcsc/`: `<account>` and `<user>` (your email). Submit each script from its own folder. Each job runs simulations 1-100.
 
-[!WARNING]
-In Step 6, rerunning `Dec_sim_genemodels.py` adds to existing output files. Delete a failed job's output before rerunning it, or genes will be duplicated.
+> [!WARNING]
+> In Step 6, rerunning `Dec_sim_genemodels.py` adds to existing output files. Delete a failed job's output before rerunning it, or genes will be duplicated.
 
 To submit all gene models, from `step6_gene_models/`:
 
