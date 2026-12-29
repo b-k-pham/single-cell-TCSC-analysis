@@ -23,7 +23,7 @@ Before step 6, check that GCTA runs on your system. If it crashes, the gene mode
 > [!NOTE]
 > The original eQTL effects are stored in `eQTLS_1000sims_Dec.tar.gz`.
 > The original TCSC outputs are stored in `sim_TCSC_results.tar.gz`.
-> Extract these archives create `eQTLs_1000sims_Dec/` and `TCSC_varying/` directories.
+> Extract these archives to create `eQTLs_1000sims_Dec/` and `TCSC_varying/` directories.
 
 
 | Step | Folder | Command | Makes |
