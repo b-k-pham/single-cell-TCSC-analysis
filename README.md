@@ -26,7 +26,7 @@ conda activate sctcsc
 
 ## Data to download
 
-The code that trains the gene models and runs the OneK1K TWAS is not included. The outputs are in the [Zenodo repository](PENDING). Put each archive in the folder shown and extract it there with `tar -xvzf <archive>`.
+The code that trains the gene models and runs the OneK1K TWAS is not included. The outputs are in the [Zenodo repository](https://zenodo.org/records/25774246). Put each archive in the folder shown and extract it there with `tar -xvzf <archive>`.
 
 | Archive | Extract in | Contents | Needed for |
 |---|---|---|---|
