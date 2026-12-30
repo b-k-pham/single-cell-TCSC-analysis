@@ -2,8 +2,6 @@
 
 Code for Figures 4, 5, S3, S4, and S6 and Tables S5-S8.
 
-These simulations were conducted on a Slurm high performance computing cluster. The job submission scripts are included in each step.
-
 ## OneK1K analysis
 
 After extracting the two OneK1K archives (see [Data to download](#data-to-download)), run `Run_TCSC_main_res.R`. Then run `get_tcsc_tables.R` and `Visualize_TCSC_main_res.R`. The others can run in any order.
